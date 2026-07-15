@@ -5,7 +5,6 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import toast from "react-hot-toast";
-import bcrypt from "bcryptjs";
 
 export default function RegisterPage() {
   const router = useRouter();
@@ -28,21 +27,13 @@ export default function RegisterPage() {
       return;
     }
 
-    if (form.password.length < 8) {
-      toast.error("Password must be at least 8 characters");
-      setIsLoading(false);
-      return;
-    }
-
-    const passwordHash = await bcrypt.hash(form.password, 12);
-
     const res = await fetch("/api/auth/register", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name: form.name,
         email: form.email,
-        passwordHash,
+        password: form.password,
         referralCode: form.referralCode || undefined,
       }),
     });
