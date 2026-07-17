@@ -25,7 +25,7 @@ export async function POST(req: Request) {
 
     const result = await initiateTransfer({
       amount: Number(withdrawal.amount),
-      bankCode: withdrawal.bankName,
+      bankCode: withdrawal.bankCode,
       accountNumber: withdrawal.accountNumber,
       accountName: withdrawal.accountName,
       reference: `EW-${withdrawal.id}`,

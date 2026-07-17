@@ -140,6 +140,7 @@ async function main() {
         userId: user.id,
         amount: Math.floor(Math.random() * 2000) + 500,
         bankName: "GTBank",
+        bankCode: "058",
         accountNumber: "0123456789",
         accountName: user.name,
         status: ["PENDING", "APPROVED", "REJECTED"][Math.floor(Math.random() * 3)] as any,

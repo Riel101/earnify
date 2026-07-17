@@ -12,12 +12,16 @@ export default function WithdrawPage() {
   const { data: session } = useSession();
   const [wallet, setWallet] = useState<any>(null);
   const [withdrawals, setWithdrawals] = useState<any[]>([]);
-  const [form, setForm] = useState({ amount: "", bankName: "", accountNumber: "", accountName: "" });
+  const [banks, setBanks] = useState<{ code: string; name: string }[]>([]);
+  const [form, setForm] = useState({ amount: "", bankName: "", bankCode: "", accountNumber: "", accountName: "" });
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     fetch("/api/wallet").then((r) => r.json()).then(setWallet);
     fetch("/api/withdrawals").then((r) => r.json()).then(setWithdrawals);
+    fetch("/api/flutterwave/banks").then((r) => r.json()).then((data) => {
+      if (Array.isArray(data)) setBanks(data);
+    });
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
@@ -34,7 +38,7 @@ export default function WithdrawPage() {
 
     if (res.ok) {
       toast.success("Withdrawal request submitted!");
-      setForm({ amount: "", bankName: "", accountNumber: "", accountName: "" });
+      setForm({ amount: "", bankName: "", bankCode: "", accountNumber: "", accountName: "" });
       fetch("/api/wallet").then((r) => r.json()).then(setWallet);
       fetch("/api/withdrawals").then((r) => r.json()).then(setWithdrawals);
     } else {
@@ -76,15 +80,21 @@ export default function WithdrawPage() {
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Bank Name</label>
-          <input
-            type="text"
+          <label className="block text-sm font-medium mb-1">Bank</label>
+          <select
             required
-            value={form.bankName}
-            onChange={(e) => setForm({ ...form, bankName: e.target.value })}
+            value={form.bankCode}
+            onChange={(e) => {
+              const bank = banks.find(b => b.code === e.target.value);
+              setForm({ ...form, bankCode: e.target.value, bankName: bank?.name || "" });
+            }}
             className="w-full rounded-lg border border-input bg-background px-3 py-2 text-sm"
-            placeholder="e.g. GTBank"
-          />
+          >
+            <option value="">Select a bank</option>
+            {banks.map((bank) => (
+              <option key={bank.code} value={bank.code}>{bank.name}</option>
+            ))}
+          </select>
         </div>
 
         <div>

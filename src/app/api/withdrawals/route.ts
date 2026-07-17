@@ -27,9 +27,9 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    const { amount, bankName, accountNumber, accountName } = await req.json();
+    const { amount, bankName, bankCode, accountNumber, accountName } = await req.json();
 
-    if (!amount || !bankName || !accountNumber || !accountName) {
+    if (!amount || !bankName || !bankCode || !accountNumber || !accountName) {
       return NextResponse.json({ error: "Missing required fields" }, { status: 400 });
     }
 
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
       });
 
       return tx.withdrawal.create({
-        data: { userId: session.user.id, amount, bankName, accountNumber, accountName },
+        data: { userId: session.user.id, amount, bankName, bankCode, accountNumber, accountName },
       });
     });
 

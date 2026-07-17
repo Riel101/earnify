@@ -1,7 +1,7 @@
-import { auth } from "@/lib/auth";
+import { auth } from "@/lib/auth-middleware";
 import { NextResponse } from "next/server";
 
-export async function proxy(request: Request) {
+export async function middleware(request: Request) {
   const session = await auth();
   const { pathname } = new URL(request.url);
 
