@@ -20,7 +20,6 @@ export async function initiateTransfer(params: {
     headers: getHeaders(),
     body: JSON.stringify({
       amount: params.amount,
-      bank_code: params.bankCode,
       account_bank: params.bankCode,
       account_number: params.accountNumber,
       account_name: params.accountName,

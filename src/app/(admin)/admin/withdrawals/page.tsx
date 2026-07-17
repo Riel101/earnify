@@ -7,10 +7,29 @@ import toast from "react-hot-toast";
 export default function AdminWithdrawalsPage() {
   const [withdrawals, setWithdrawals] = useState<any[]>([]);
   const [rejectNotes, setRejectNotes] = useState<Record<string, string>>({});
+  const [sending, setSending] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     fetch("/api/admin/withdrawals").then((r) => r.json()).then(setWithdrawals);
   }, []);
+
+  async function handleTransfer(id: string) {
+    setSending((prev) => ({ ...prev, [id]: true }));
+    const res = await fetch("/api/flutterwave/transfer", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ withdrawalId: id }),
+    });
+
+    const data = await res.json();
+    if (res.ok) {
+      toast.success("Transfer initiated successfully!");
+      fetch("/api/admin/withdrawals").then((r) => r.json()).then(setWithdrawals);
+    } else {
+      toast.error(data.error || "Transfer failed");
+    }
+    setSending((prev) => ({ ...prev, [id]: false }));
+  }
 
   async function handleAction(id: string, status: string) {
     const notes = status === "REJECTED" ? rejectNotes[id] : undefined;
@@ -71,6 +90,17 @@ export default function AdminWithdrawalsPage() {
                 </div>
               )}
 
+              {w.status === "APPROVED" && (
+                <div className="mt-3">
+                  <button
+                    onClick={() => handleTransfer(w.id)}
+                    disabled={sending[w.id]}
+                    className="rounded-lg bg-blue-500 px-4 py-1.5 text-xs font-medium text-white hover:bg-blue-600 disabled:opacity-50"
+                  >
+                    {sending[w.id] ? "Sending..." : "Send Transfer"}
+                  </button>
+                </div>
+              )}
               {w.notes && <p className="mt-2 text-xs text-muted-foreground">Notes: {w.notes}</p>}
             </div>
           ))}

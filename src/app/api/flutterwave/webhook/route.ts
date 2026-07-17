@@ -6,7 +6,8 @@ export async function POST(req: Request) {
     const body = await req.json();
     const signature = req.headers.get("verif-hash");
 
-    if (signature !== process.env.FLUTTERWAVE_SECRET_KEY) {
+    const webhookSecret = process.env.FLUTTERWAVE_WEBHOOK_SECRET || process.env.FLUTTERWAVE_SECRET_KEY;
+    if (signature !== webhookSecret) {
       return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
     }
 

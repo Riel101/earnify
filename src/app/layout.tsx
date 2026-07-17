@@ -5,6 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "E-Wealth - Earn Money Online",
   description: "Complete tasks, earn rewards, and withdraw your earnings with E-Wealth",
+  icons: [{ rel: "icon", url: "/favicon.svg", type: "image/svg+xml" }],
 };
 
 export default function RootLayout({

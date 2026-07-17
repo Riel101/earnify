@@ -6,7 +6,7 @@ import { NextResponse } from "next/server";
 export async function POST(req: Request) {
   try {
     const session = await auth();
-    if (!session?.user?.id) {
+    if (session?.user?.role !== "ADMIN") {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
@@ -15,12 +15,16 @@ export async function POST(req: Request) {
       where: { id: withdrawalId },
     });
 
-    if (!withdrawal || withdrawal.userId !== session.user.id) {
+    if (!withdrawal) {
       return NextResponse.json({ error: "Withdrawal not found" }, { status: 404 });
     }
 
     if (withdrawal.status !== "APPROVED") {
       return NextResponse.json({ error: "Withdrawal not approved" }, { status: 400 });
+    }
+
+    if (withdrawal.bankCode === "058" || withdrawal.bankCode === "000") {
+      return NextResponse.json({ error: "Cannot send to test bank codes in production" }, { status: 400 });
     }
 
     const result = await initiateTransfer({
@@ -32,9 +36,12 @@ export async function POST(req: Request) {
     });
 
     if (result.status === "success") {
-      await prisma.withdrawal.update({
-        where: { id: withdrawal.id },
-        data: { status: "APPROVED" },
+      await prisma.adminLog.create({
+        data: {
+          adminId: session.user.id,
+          action: `TRANSFER_INITIATED ${withdrawalId}`,
+          details: { amount: Number(withdrawal.amount), reference: `EW-${withdrawal.id}`, flutterwaveId: result.data?.id },
+        },
       });
 
       return NextResponse.json({ success: true, data: result.data });
