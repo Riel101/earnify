@@ -15,21 +15,25 @@ export default function LoginPage() {
     e.preventDefault();
     setIsLoading(true);
 
-    const result = await signIn("credentials", {
-      email: form.email,
-      password: form.password,
-      redirect: false,
-    });
+    try {
+      const result = await signIn("credentials", {
+        email: form.email,
+        password: form.password,
+        redirect: false,
+      });
 
-    setIsLoading(false);
+      if (result?.error) {
+        toast.error("Invalid email or password");
+        return;
+      }
 
-    if (result?.error) {
+      router.push("/dashboard");
+      router.refresh();
+    } catch {
       toast.error("Invalid email or password");
-      return;
+    } finally {
+      setIsLoading(false);
     }
-
-    router.push("/dashboard");
-    router.refresh();
   }
 
   return (

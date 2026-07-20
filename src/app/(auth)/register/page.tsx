@@ -48,16 +48,24 @@ export default function RegisterPage() {
 
     toast.success("Account created successfully!");
 
-    const result = await signIn("credentials", {
-      email: form.email,
-      password: form.password,
-      redirect: false,
-    });
+    try {
+      const result = await signIn("credentials", {
+        email: form.email,
+        password: form.password,
+        redirect: false,
+      });
 
-    if (result?.ok) {
-      router.push("/dashboard");
-      router.refresh();
+      if (result?.ok) {
+        router.push("/dashboard");
+        router.refresh();
+        return;
+      }
+    } catch {
+      // signIn threw — fall through to redirect
     }
+
+    toast.error("Auto-login failed. Please sign in manually.");
+    router.push("/login");
   }
 
   return (

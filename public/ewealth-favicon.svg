@@ -1,0 +1,29 @@
+<svg width="64" height="64" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img">
+  <title>E-wealth icon</title>
+  <desc>Favicon mark for E-wealth: a gold ascending-bar "E" on a dark emerald rounded square.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f6e56"/>
+      <stop offset="100%" stop-color="#04342c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#c9930f"/>
+      <stop offset="100%" stop-color="#ffdd7a"/>
+    </linearGradient>
+  </defs>
+
+  <!-- background -->
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="url(#bg)"/>
+
+  <!-- E mark: spine + three ascending bars -->
+  <g>
+    <rect x="15" y="12" width="8" height="40" rx="4" fill="url(#gold)"/>
+    <rect x="15" y="12" width="18" height="8" rx="4" fill="url(#gold)"/>
+    <rect x="15" y="28" width="27" height="8" rx="4" fill="url(#gold)"/>
+    <rect x="15" y="44" width="36" height="8" rx="4" fill="url(#gold)"/>
+  </g>
+
+  <!-- single coin accent, top-right, doubles as the dot on a rising trend -->
+  <circle cx="46" cy="14" r="7" fill="url(#gold)"/>
+</svg>
