@@ -1,0 +1,11 @@
+name = "flutterwave-webhook-proxy"
+main = "src/index.ts"
+compatibility_date = "2025-02-14"
+
+# Variables set via `wrangler secret put`
+# - UPSTREAM_URL: Your Vercel webhook URL (e.g. https://your-app.vercel.app/api/flutterwave/webhook)
+# - WORKER_SECRET: A shared secret between Worker and Vercel to authenticate forwarded requests
+# - FLUTTERWAVE_WEBHOOK_SECRET: The verif-hash secret from Flutterwave dashboard
+
+[vars]
+UPSTREAM_URL = "https://e-wealth-task.vercel.app/api/flutterwave/webhook"
